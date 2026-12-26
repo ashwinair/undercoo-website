@@ -1,51 +1,55 @@
-:root{--ink:#1c1a1f;--cream:#fff8ef;--sun:#f2c63c;--wall:#e4c99d;--line:#cfa877;--floor:#b68c61;--red:#c23a26;--blue:#2f3fc4}
+:root{--ink:#1c1a1f;--black:#111113;--white:#fff;--sun:#ffc53d;--line:#d9d9de;--blue:#2f6fe0}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--wall);color:var(--ink);font:500 18px/1.55 Futura,"Century Gothic","Trebuchet MS",Roboto,sans-serif}
+body{margin:0;background:var(--white);color:var(--ink);font:500 18px/1.55 Futura,"Century Gothic","Trebuchet MS",Roboto,sans-serif}
 h1,h2{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(56px,11vw,128px);font-weight:800}
+h1{font-size:clamp(56px,9vw,108px);font-weight:800}
 h2{font-size:clamp(32px,5vw,52px);font-weight:800}
 p{margin:14px 0 0;max-width:34em}
 a{color:inherit;text-underline-offset:3px}
 img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:4px solid var(--blue);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1120px,100% - 40px);margin:auto}
-.btn{display:inline-block;margin-top:22px;padding:14px 26px;border:4px solid var(--ink);border-radius:16px;background:var(--sun);font-weight:800;font-size:20px;line-height:1.2;text-decoration:none}
-.btn:hover{background:#ffd95a}.btn:active{background:var(--ink);color:var(--cream)}
+.btn{display:inline-block;margin-top:22px;padding:14px 26px;border:4px solid var(--ink);border-radius:16px;background:var(--sun);color:var(--ink);font-weight:800;font-size:20px;line-height:1.2;text-decoration:none}
+.btn:hover{background:#ffd36a}.btn:active{background:var(--white)}
 
-/* The line-up */
-.top{padding:clamp(28px,6vw,64px) 0 0;overflow:hidden}
-.top p{font-size:clamp(20px,2.6vw,26px);line-height:1.35}
-.lineup{margin-top:-8px;background:linear-gradient(var(--floor),var(--floor)) bottom/100% 64px no-repeat,repeating-linear-gradient(0deg,#0000 0 60px,var(--line) 60px 64px) 0 -64px;}
-.birds{display:flex;justify-content:center;align-items:flex-end;padding-bottom:12px}
+/* The top: a real picture of the game's street, dark on the left like its home page */
+.top{color:var(--white);background:linear-gradient(90deg,#111113 0,#111113e6 30%,#11111300 62%),url(/img/street.jpg) 50% 60%/cover #111113;min-height:min(640px,86vh);display:flex;align-items:center;padding:48px 0}
+.top p{max-width:21em;font-size:clamp(18px,2vw,21px);line-height:1.4}
+.top .tag{font-size:clamp(24px,3vw,32px);font-weight:800;margin-top:10px}
+
+/* Find the spy */
+.guess{padding:clamp(48px,7vw,80px) 0 0;text-align:center;overflow:hidden}
+.guess p{margin-inline:auto}
+.birds{display:flex;justify-content:center;align-items:flex-end;padding:20px 0 12px}
 .birds button{flex:0 1 240px;min-width:0;padding:0;border:0;background:none;cursor:pointer;margin:0 -10px}
 .birds img{width:100%;transition:transform .15s}
 .birds button:hover img{transform:translateY(-6px)}
 .birds .out img{transform:rotate(180deg) translateY(-4%)}
-#say{margin:20px 0 0;min-height:1.4em;font-weight:800;font-size:clamp(20px,2.6vw,26px)}
+#say{margin-top:12px;min-height:1.4em;font-weight:800;font-size:clamp(20px,2.6vw,26px)}
 
 /* How it plays */
-.play{background:var(--cream);padding:clamp(48px,8vw,96px) 0}
+.play{background:var(--black);color:var(--white);padding:clamp(48px,8vw,96px) 0}
 .step{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,56px);align-items:center}
 .step+.step{margin-top:clamp(48px,8vw,96px)}
 .step:nth-child(even){grid-template-columns:7fr 5fr}.step:nth-child(even) img{order:-1}
-.step img{border:4px solid var(--ink);border-radius:18px}
+.step img{border:4px solid var(--white);border-radius:18px}
 
-.betray{background:var(--ink);color:var(--cream);overflow:hidden}
+.betray{background:var(--sun);overflow:hidden}
 .betray .wrap{display:grid;grid-template-columns:7fr 5fr;align-items:center;gap:24px;padding:clamp(40px,6vw,72px) 0}
-.betray img{margin:auto;max-height:460px;filter:drop-shadow(0 0 3px #fff8ef) drop-shadow(0 0 1px #fff8ef)}
+.betray img{margin:auto;max-height:460px}
 
 .know{padding:clamp(48px,8vw,88px) 0}
 .know dl{margin:28px 0 0;border-top:4px solid var(--ink)}
 .know div div{display:grid;grid-template-columns:12em 1fr;gap:4px 24px;padding:14px 0;border-bottom:2px solid var(--line)}
 .know dt{font-weight:800}.know dd{margin:0}
-footer{background:var(--floor);padding:26px 0;font-size:16px}
+footer{background:var(--black);color:var(--white);padding:26px 0;font-size:16px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 
 /* Policy and missing page */
 .home{display:inline-block;padding:20px 0;font-weight:800;font-size:24px;text-decoration:none}
-.text{background:var(--cream);padding:clamp(32px,6vw,64px) 0;font-family:system-ui,sans-serif;font-weight:400;overflow-wrap:anywhere}
+.text{padding:clamp(32px,6vw,64px) 0;font-family:system-ui,sans-serif;font-weight:400;overflow-wrap:anywhere}
 .text .wrap{max-width:720px}
 .text h1{font-size:clamp(34px,6vw,48px);line-height:1.15}
 .text h2{font-size:23px;margin-top:36px;letter-spacing:0;line-height:1.3}
@@ -54,6 +58,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
  .step,.step:nth-child(even),.betray .wrap{grid-template-columns:1fr}.step:nth-child(even) img{order:0}
  .betray img{max-height:320px}
  .know div div{grid-template-columns:1fr}
- .lineup{margin-top:14px;background-size:100% 40px,auto}.birds{width:100%;padding:0 6px 10px}.birds button{margin:0 -8px}
+ .top{align-items:flex-start;min-height:640px;background:linear-gradient(180deg,#111113 0,#111113e6 46%,#11111300 72%),url(/img/street.jpg) 70% 100%/auto 74% no-repeat #111113;padding-top:36px}.top .wrap{margin-block:0}
+ .birds{width:100%;padding:0 6px 10px}.birds button{margin:0 -8px}
 }
 @media(prefers-reduced-motion:reduce){.birds img{transition:none}}
