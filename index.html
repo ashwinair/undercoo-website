@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undercoo: Pigeon Spies</title>
+<meta name="description" content="Act like a pigeon, spot the enemy spies and find the traitor among your friends. A team spy game for Android phones.">
+<meta property="og:title" content="Undercoo: Pigeon Spies">
+<meta property="og:description" content="Act like a pigeon, spot the enemy spies and find the traitor among your friends.">
+<meta property="og:image" content="https://undercoo.ashwinair.app/img/share.jpg">
+<meta property="og:url" content="https://undercoo.ashwinair.app/">
+<meta name="theme-color" content="#e4c99d">
+<link rel="canonical" href="https://undercoo.ashwinair.app/">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Undercoo</h1>
+    <p>A team game about spies dressed as pigeons.<br>Coming to Google Play for Android phones.</p>
+    <a class="btn" href="mailto:support@ashwinair.app?subject=I%20want%20to%20test%20Undercoo">Ask to test it early</a>
+    <p id="say" role="status">One of these is a spy. Tap the one you suspect.</p>
+  </div>
+  <div class="lineup"><div class="wrap birds">
+    <button aria-label="First pigeon"><img src="/img/l1.png" width="458" height="560" alt=""></button>
+    <button aria-label="Second pigeon"><img src="/img/l3.png" width="458" height="560" alt=""></button>
+    <button aria-label="Third pigeon, in a red hat and sunglasses" data-spy><img src="/img/turn-r.png" width="458" height="560" alt=""></button>
+    <button aria-label="Fourth pigeon"><img src="/img/l5.png" width="458" height="560" alt=""></button>
+  </div></div>
+</header>
+<main>
+  <section class="play"><div class="wrap">
+    <div class="step">
+      <div><h2>Act like a pigeon</h2><p>Four enemy spies are hiding in the same flock as you. Peck at crumbs, fly when the others fly, and stay calm. Then shoot whoever gets it wrong.</p><p>Be careful. It might be a real pigeon.</p></div>
+      <img src="/img/undercover.jpg" width="1280" height="720" alt="The game: your pigeon stands in a flock on a rooftop, with buttons for Fire, Aim, Coo and Crumbs" loading="lazy">
+    </div>
+    <div class="step">
+      <div><h2>Survive Red Alert</h2><p>When time runs out, the hats come out and everyone can see who the spies are. You have 30 seconds to finish the round.</p></div>
+      <img src="/img/red-alert.jpg" width="1280" height="720" alt="Red Alert: pigeons in red and blue hats shoot at each other while the real pigeons fly away" loading="lazy">
+    </div>
+  </div></section>
+  <section class="betray"><div class="wrap">
+    <div><h2>One of your friends is a traitor</h2><p>In Betrayal, one player is secretly working for the other side. Nobody knows who, or even which team they are on. Catch them before Red Alert, or they switch sides.</p><p>You need at least six people, three on each team.</p></div>
+    <img src="/img/role.png" width="458" height="560" alt="A pigeon in sunglasses and a hat that is half red, half blue" loading="lazy">
+  </div></section>
+  <section class="know"><div class="wrap">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>Players</dt><dd>Play alone with bots, or with friends using a room code, up to 8 players in all</dd></div>
+      <div><dt>Internet</dt><dd>Not needed to play with bots</dd></div>
+      <div><dt>Account</dt><dd>None</dd></div>
+      <div><dt>Adverts</dt><dd>None, and nothing to buy</dd></div>
+      <div><dt>Chat</dt><dd>Ready-made phrases and names only, so nobody can type messages</dd></div>
+      <div><dt>Blood</dt><dd>Never. Spies leave behind feathers and a hat</dd></div>
+    </dl>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>Trust no pigeon.</span><nav aria-label="Footer"><a href="/privacy/">Privacy policy</a><a href="mailto:support@ashwinair.app">support@ashwinair.app</a></nav></div></footer>
+<script>
+const say = document.getElementById('say'), wrong = ['That was a real pigeon. It is very upset.', 'Oops. Just a pigeon.', 'Wrong bird. Did you miss the hat?'];
+let n = 0;
+for (const b of document.querySelectorAll('.birds button')) b.onclick = () => {
+  if ('spy' in b.dataset) { const out = b.classList.toggle('out'); say.textContent = out ? 'Gotcha! The hat gave it away.' : 'The spy is back. Act normal.'; }
+  else say.textContent = wrong[n++ % wrong.length];
+};
+</script>
+</body>
+</html>
