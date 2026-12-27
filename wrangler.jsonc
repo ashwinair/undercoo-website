@@ -1,0 +1,10 @@
+// Cloudflare deploy settings: serve this folder as a static site.
+// "name" must match the project name in the Cloudflare dashboard.
+{
+  "name": "undercoo-website",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
